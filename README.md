@@ -13,13 +13,13 @@
 
 ## Bab 1: Pemrograman Fungsional
 
-*K08, Pekan ke-9.*
 
 **Learning outcome:** memahami paradigma pemrograman fungsional, mengenal Scala, memahami konsep fungsi dalam pemrograman fungsional, dan mengenal struktur pemrograman Scala.
 
-### Konsep Bab 1
-
-**1. Paradigma fungsional.** Fungsi adalah objek utama pemrograman. Program dibangun dengan menerapkan dan mengkomposisikan fungsi. Setiap fungsi dipandang sebagai sub-komputasi yang memetakan input ke output tertentu.
+**1. Paradigma fungsional.** 
+- **Fungsi** adalah objek utama pemrograman. 
+- Memakai fungsi untuk mengolah input data 
+- Input data tidak diubah sama sekali
 
 **2. Fungsi sebagai first-class object.** Fungsi diperlakukan seperti nilai biasa:
 
