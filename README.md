@@ -1,11 +1,5 @@
 # KOM120C Pemrograman: Catatan Belajar UAS
 
-Ringkasan materi **Pekan 9 sampai Pekan 15** (K08 sampai K14) mata kuliah Pemrograman, Tim Pengajar Pemrograman IPB University. Seluruh materi memakai bahasa **Scala**.
-
-Setiap bab berisi dua bagian: **Konsep** (hal-hal yang perlu dipahami) dan **Ringkasan** (inti bab dalam beberapa kalimat).
-
-## Table of Contents
-
 - [Bab 1: Pemrograman Fungsional](#bab-1-pemrograman-fungsional)
 - [Bab 2: Higher Order Function](#bab-2-higher-order-function)
 - [Bab 3: Higher Order Function Lanjutan](#bab-3-higher-order-function-lanjutan)
