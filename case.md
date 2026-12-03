@@ -37,8 +37,7 @@ menurut bilangannya.
 Contoh Input:
 
 ```text
-9
-1 5 8 2 5 5 1 2 3
+1,5,8,2,5,5,1,2,3
 ```
 
 Contoh Output:
@@ -55,9 +54,7 @@ sudah terurut, menghasilkan sebuah list baru yang terurut.
 Contoh Input:
 
 ```text
-3
 1 4 7
-4
 3 9 10 15
 ```
 
@@ -75,13 +72,15 @@ Contoh:
 
 ```scala
 val kalimat = List(
-"Hello, world!",
-"Hello Scala.",
-"Functional Programming in Scala",
-"Scala is fun."
+    "Hello, world!",
+    "Hello Scala.",
+    "Functional Programming in Scala",
+    "Scala is fun."
 )
+
 println(wordFreq(kalimat))
 ```
+
 ```text
 HashMap(in -> 1, is -> 1, world -> 1, programming -> 1, scala -> 3, fun -> 1, hello -> 2, functional -> 1)
 ```

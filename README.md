@@ -313,6 +313,8 @@ Bab ini memperluas perangkat HOF: `foreach` untuk efek samping, `sorted`/`sortBy
 
 ### Konsep K11
 
+Docs: https://docs.scala-lang.org/scala3/book/collections-classes.html
+
 **1. Struktur data vs container.**
 
 - **Struktur data**: cara mengatur dan menyimpan data secara efisien (Array, Linked List, Stack, Queue, Hash Table, Tree, Graph). Menentukan bagaimana data disimpan, diakses, dan dimanipulasi.
