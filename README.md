@@ -1,17 +1,73 @@
-# KOM120C Pemrograman: Catatan Belajar UAS
-
-- [Bab 1: Pemrograman Fungsional](#bab-1-pemrograman-fungsional)
-- [Bab 2: Higher Order Function](#bab-2-higher-order-function)
-- [Bab 3: Higher Order Function Lanjutan](#bab-3-higher-order-function-lanjutan)
-- [Bab 4: Struktur Data dan Container (Array dan List)](#bab-4-struktur-data-dan-container-array-dan-list)
-- [Bab 5: Struktur Data dan Container Lanjutan (Vector, Set, Map)](#bab-5-struktur-data-dan-container-lanjutan-vector-set-map)
-- [Bab 6: OOP in Scala](#bab-6-oop-in-scala)
-- [Bab 7: Scala dan Java](#bab-7-scala-dan-java)
+# KOM120C Pemrograman
+- [How to Compile and Run](#how-to-compile-and-run)
+- [Take Input](#take-input)
 - [Peta Konsep Antar Bab](#peta-konsep-antar-bab)
+- [K8: Pemrograman Fungsional](#k8-pemrograman-fungsional)
+- [K9: Higher Order Function](#k9-higher-order-function)
+- [K10: Higher Order Function Lanjutan](#k10-higher-order-function-lanjutan)
+- [K11: Struktur Data dan Container (Array dan List)](#k11-struktur-data-dan-container-array-dan-list)
+- [K12: Struktur Data dan Container Lanjutan (Vector, Set, Map)](#k12-struktur-data-dan-container-lanjutan-vector-set-map)
+- [K13: OOP in Scala](#k13-oop-in-scala)
+- [K14: Scala dan Java](#k14-scala-dan-java)
+
+### Docs : https://docs.scala-lang.org/scala3/book/introduction.html
+---
+## How to Compile and Run
+1. `scalac` and `scala`
+Compile source code
+```bash
+scalac main.scala
+```
+
+Run the class
+```bash
+scala main
+```
+
+2. `scala-cli`
+Langsung compile + run
+```bash
+scala-cli run main.scala
+```
+
+## Take Input
+
+Jangan lupa import librarynya
+```scala
+import scala.io.StdIn._
+```
+
+- Input biasa (ambil satu elemen doang)
+```scala
+val nama: String = readLine()
+val integer: Int = readInt()
+val double: Douuble = readDouble()
+val boolean: Boolean = readBoolean() 
+```
+
+- Input Sekuens Angka
+```scala
+val nums: List[Int] = readLine().split(" ").map(_.toInt).toList
+```
+Bisa paka `List` atau `Array` (kalo pake `Array`, pake `.toArray`)
 
 ---
 
-## Bab 1: Pemrograman Fungsional
+## Peta Konsep Antar Bab
+
+| Bab | Topik | Kata kunci |
+|---|---|---|
+| K8 | Pemrograman Fungsional | first-class object, pure function, `val`/`var`, `def`, `match`, `object` |
+| K9 | Higher Order Function | `map`, `filter`, `reduce`, lambda, `_` |
+| K10 | HOF Lanjutan | `foreach`, `sorted`/`sortBy`/`sortWith`, `groupBy`, String HOF |
+| K11 | Array dan List | struktur data vs container, mutable vs immutable, `head :: tail`, `Nil`, rekursi |
+| K12 | Vector, Set, Map | `scala.collection`, himpunan, key-value, `get`/`getOrElse`, `flatMap` |
+| K13 | OOP in Scala | class, constructor, case class, companion object, `extends`, abstract class, polymorphism |
+| K14 | Scala dan Java | JVM, interoperabilitas, `CollectionConverters`, `asScala` |
+
+---
+
+## K8: Pemrograman Fungsional
 
 
 **Learning outcome:** memahami paradigma pemrograman fungsional, mengenal Scala, memahami konsep fungsi dalam pemrograman fungsional, dan mengenal struktur pemrograman Scala.
@@ -62,9 +118,21 @@ println(hitung2(4))  // 13, input sama tetapi output berbeda
 
 **4. Mengenal Scala.**
 
-- *Scalable Language*, bahasa high-level yang mendukung OOP dan pemrograman fungsional.
-- Dikembangkan tahun 2004 oleh Martin Odersky untuk mengatasi kelemahan Java.
-- Interpreter online: <https://scastie.scala-lang.org/>.
+Strutkur programnya biasanya begini
+```scala
+// Import library yang dibutuhin
+import scala.io.StdIn._
+
+// Bikin object
+object main {
+    def main(args: Array[String]): Unit = {
+        // Algoritma kalian
+    }
+}
+```
+- Mirip sama Java
+- Nama object harus sama kayak nama file. Contoh, nama file : `main.scala` -> nama object: `main`
+
 
 **5. Variabel dan tipe data.**
 
@@ -128,19 +196,19 @@ for (a <- 1 to 4) {
 
 **9. Object (singleton).** `object` hanya memiliki satu instance, bisa berisi `val`, `def`, dan object lain. Fungsi `main(args: Array[String]): Unit` di dalam object menjadi titik masuk (entry point) aplikasi.
 
-### Ringkasan Bab 1
+### Ringkasan K8
 
 Pemrograman fungsional membangun program dari komposisi fungsi, dan Scala mendukungnya karena fungsi adalah first-class object. Fungsi sebaiknya murni: bergantung hanya pada argumen dan tidak punya side effect. Scala memakai `val` untuk nilai tetap dan `var` untuk nilai yang bisa berubah, `def` untuk fungsi dengan nilai kembalian berupa ekspresi terakhir, dan struktur kontrol `if`, `match`, `while`, `for` (semuanya mendukung gaya ekspresi). `object` adalah singleton dan tempat fungsi `main`.
 
 ---
 
-## Bab 2: Higher Order Function
+## K9: Higher Order Function
 
 *K09, Pekan ke-10.*
 
 **Learning outcome:** memahami konsep dan implementasi Higher Order Function (HOF), dan mampu membuat program menggunakan HOF pada List.
 
-### Konsep Bab 2
+### Konsep K9
 
 **1. Definisi HOF.** Fungsi yang (a) menerima fungsi lain sebagai parameter, atau (b) mengembalikan fungsi sebagai hasil. HOF dimungkinkan karena fungsi adalah first-class object.
 
@@ -181,19 +249,19 @@ val res = dt.filter(x => x % 2 == 0 && x % 3 == 0 && x % 5 != 0)
 
 Cara berpikirnya: *generate*, lalu *filter*, lalu *map*, lalu *reduce*.
 
-### Ringkasan Bab 2
+### Ringkasan K9
 
 HOF adalah fungsi yang menerima atau mengembalikan fungsi. Tiga HOF utama untuk koleksi adalah `map` (transformasi), `filter` (seleksi), dan `reduce` (agregasi). Dengan anonymous function dan placeholder `_`, kode menjadi sangat ringkas, dan ketiganya dapat dirangkai menjadi *pipeline* pengolahan data.
 
 ---
 
-## Bab 3: Higher Order Function Lanjutan
+## K10: Higher Order Function Lanjutan
 
 *K10, Pekan ke-11.*
 
 **Learning outcome:** memahami HOF dan mampu memakainya untuk problem yang lebih kompleks.
 
-### Konsep Bab 3
+### Konsep K10
 
 **1. `foreach` vs `map`.**
 
@@ -231,19 +299,19 @@ List(1,3,2,5,2,3,4,1,6).groupBy(_ % 2)
 
 **7. Latihan diskusi.** Frekuensi kemunculan bilangan (diurutkan menurut bilangan), dan banyaknya faktor dari tiap bilangan.
 
-### Ringkasan Bab 3
+### Ringkasan K10
 
 Bab ini memperluas perangkat HOF: `foreach` untuk efek samping, `sorted`/`sortBy`/`sortWith` untuk pengurutan, dan `groupBy` untuk pengelompokan yang menghasilkan Map. Dikombinasikan dengan fungsi String, masalah seperti anagram dapat diselesaikan dalam beberapa baris dengan merangkai HOF.
 
 ---
 
-## Bab 4: Struktur Data dan Container (Array dan List)
+## K11: Struktur Data dan Container (Array dan List)
 
 *K11, Pekan ke-12.*
 
 **Learning outcome:** memahami pengertian struktur data dan container, memahami Array, memahami container List dan Set, dan mampu membuat program dengan Array, List, dan Set.
 
-### Konsep Bab 4
+### Konsep K11
 
 **1. Struktur data vs container.**
 
@@ -285,19 +353,19 @@ def jumlah(L: List[Int]): Int = L match {
 
 **8. Latihan diskusi.** Merge dua list terurut, menghapus elemen yang sama dan bersebelahan (menyisakan satu), dan menghapus semua elemen yang sama dan bersebelahan.
 
-### Ringkasan Bab 4
+### Ringkasan K11
 
 Struktur data adalah fondasi, container adalah implementasi siap pakai di pustaka. `Array` bersifat tetap ukurannya dan mutable, sedangkan `List` immutable dan berupa linked list sehingga cocok diproses rekursif dengan pola `head :: tail` dan `Nil`. Setiap permasalahan pada List dapat didekati dengan HOF (ringkas) atau fungsi rekursif (lebih umum).
 
 ---
 
-## Bab 5: Struktur Data dan Container Lanjutan (Vector, Set, Map)
+## K12: Struktur Data dan Container Lanjutan (Vector, Set, Map)
 
 *K12, Pekan ke-13.*
 
 **Learning outcome:** memahami Vector, Set, dan Map, memahami persamaan dan perbedaan Array, List, Vector, Set, dan Map, serta mampu membuat program dengan Vector, Set, dan Map.
 
-### Konsep Bab 5
+### Konsep K12
 
 **1. Scala Collections: mutable vs immutable.**
 
@@ -344,19 +412,19 @@ Operasi himpunan: `union` atau `|`, `intersect` atau `&`, `diff`, `contains`.
 
 **8. Latihan diskusi.** `uniqueWords()` (Set dari semua kata, gunakan regex untuk membuang tanda baca), dan `wordFreq()` (Map frekuensi kata huruf kecil).
 
-### Ringkasan Bab 5
+### Ringkasan K12
 
 Scala membedakan koleksi mutable dan immutable, dengan immutable sebagai default. `Vector` adalah alternatif List untuk akses acak. `Set` menjamin elemen unik dan menyediakan operasi himpunan, dan `Map` menyimpan pasangan key-value dengan akses aman memakai `get`/`getOrElse`. `flatMap` meratakan hasil `map`. Memilih koleksi yang tepat membuat program lebih efisien dan bersih.
 
 ---
 
-## Bab 6: OOP in Scala
+## K13: OOP in Scala
 
 *K13, Pekan ke-14.*
 
 **Learning outcome:** memahami object dalam Scala, memahami paradigma hybrid, dan mampu membuat object dan class serta beberapa konsep OOP dalam Scala.
 
-### Konsep Bab 6
+### Konsep K13
 
 **1. Scala sebagai multi-paradigm.** Mendukung class dan object, constructor dan instantiasi, encapsulation, inheritance, dan polymorphism. Fitur OOP dapat dikombinasikan dengan konsep fungsional (paradigma *hybrid*).
 
@@ -398,19 +466,19 @@ Contoh ini sekaligus memperlihatkan kombinasi OOP (class, polymorphism) dan fung
 
 **9. Latihan diskusi.** Class `BankAccount` dengan `accNumber` dan `balance`, method menabung/mengambil uang, serta fungsi `accBalance` yang mengolah `Map` daftar transaksi per akun.
 
-### Ringkasan Bab 6
+### Ringkasan K13
 
 Scala mendukung OOP lengkap: class, object (singleton), constructor primary dan auxiliary, case class, companion object, inheritance (`extends`/`override`), abstract class, dan polymorphism. Karena sifatnya hybrid, fitur OOP dapat digabung dengan HOF dan koleksi untuk menghasilkan program yang fleksibel.
 
 ---
 
-## Bab 7: Scala dan Java
+## K14: Scala dan Java
 
 *K14, Pekan ke-15.*
 
 **Learning outcome:** memahami interoperabilitas Java dan Scala, memahami mekanisme interaksi keduanya, dan mampu mengelola Java Collection dalam pemrograman Scala.
 
-### Konsep Bab 7
+### Konsep K14
 
 **1. Interoperability.** Kemampuan sistem/aplikasi yang berbeda untuk berkomunikasi dan bertukar data. Pada Scala dan Java, kode salah satu bahasa dapat dipakai dari bahasa lain dengan beberapa penyesuaian. Hal ini dimungkinkan karena keduanya berjalan di **JVM (Java Virtual Machine)**.
 
@@ -441,22 +509,8 @@ list.forEach(println)
 
 **7. Latihan diskusi.** Program Scala yang memakai Java `HashMap` langsung untuk daftar nama dan usia, dituliskan dengan iterator.
 
-### Ringkasan Bab 7
+### Ringkasan K14
 
 Karena Scala dan Java sama-sama berjalan di JVM, library dan class Java dapat dipakai langsung dalam Scala memakai `import` dan `new`. Java Collection dapat diubah ke Scala Collection (dan sebaliknya) dengan `CollectionConverters` dan `asScala`, sehingga fitur fungsional Scala tetap dapat dipakai pada data dari Java.
 
 ---
-
-## Peta Konsep Antar Bab
-
-| Bab | Topik | Kata kunci |
-|---|---|---|
-| 1 | Pemrograman Fungsional | first-class object, pure function, `val`/`var`, `def`, `match`, `object` |
-| 2 | Higher Order Function | `map`, `filter`, `reduce`, lambda, `_` |
-| 3 | HOF Lanjutan | `foreach`, `sorted`/`sortBy`/`sortWith`, `groupBy`, String HOF |
-| 4 | Array dan List | struktur data vs container, mutable vs immutable, `head :: tail`, `Nil`, rekursi |
-| 5 | Vector, Set, Map | `scala.collection`, himpunan, key-value, `get`/`getOrElse`, `flatMap` |
-| 6 | OOP in Scala | class, constructor, case class, companion object, `extends`, abstract class, polymorphism |
-| 7 | Scala dan Java | JVM, interoperabilitas, `CollectionConverters`, `asScala` |
-
-> Catatan: contoh kode pada slide memakai sintaks Scala 3 (misalnya `if a > 0 then a else -a`), dan sebagian output `HashMap` urutannya tidak tetap karena Set/Map tidak mengurutkan elemennya.
