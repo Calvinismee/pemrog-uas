@@ -7,6 +7,7 @@
 - [K10: Higher Order Function Lanjutan](#k10-higher-order-function-lanjutan)
 - [K11: Struktur Data dan Container (Array dan List)](#k11-struktur-data-dan-container-array-dan-list)
 - [K12: Struktur Data dan Container Lanjutan (Vector, Set, Map)](#k12-struktur-data-dan-container-lanjutan-vector-set-map)
+- [Regex di Scala](#regex-di-scala)
 - [K13: OOP in Scala](#k13-oop-in-scala)
 - [K14: Scala dan Java](#k14-scala-dan-java)
 
@@ -417,6 +418,108 @@ Operasi himpunan: `union` atau `|`, `intersect` atau `&`, `diff`, `contains`.
 ### Ringkasan K12
 
 Scala membedakan koleksi mutable dan immutable, dengan immutable sebagai default. `Vector` adalah alternatif List untuk akses acak. `Set` menjamin elemen unik dan menyediakan operasi himpunan, dan `Map` menyimpan pasangan key-value dengan akses aman memakai `get`/`getOrElse`. `flatMap` meratakan hasil `map`. Memilih koleksi yang tepat membuat program lebih efisien dan bersih.
+
+---
+
+---
+
+## Regex di Scala
+
+**Learning outcome:** memahami regular expression (regex) dan mampu memakainya untuk mencari, memvalidasi, mengganti, dan memecah String.
+
+### Konsep Regex
+
+**1. Definisi.** Regex adalah pola (pattern) untuk mencocokkan teks. Di Scala, String diubah menjadi objek `Regex` dengan method `.r`, dan raw string `"""..."""` dipakai supaya `\` tidak perlu ditulis dua kali.
+
+```scala
+val pola = "[0-9]+".r
+val pola2 = """\d+""".r   // raw string: cukup satu backslash
+```
+
+**2. Metacharacter dasar.**
+
+| Pola | Arti | Contoh cocok |
+|---|---|---|
+| `.` | Satu karakter apa saja (kecuali newline) | `a.c` cocok `abc` |
+| `\d` / `\D` | Digit / bukan digit | `\d\d` cocok `42` |
+| `\w` / `\W` | Huruf, angka, `_` / kebalikannya | `\w+` cocok `halo_1` |
+| `\s` / `\S` | Whitespace / bukan whitespace | `\s+` cocok spasi, tab |
+| `[abc]` | Salah satu dari a, b, c | `[aiu]` |
+| `[a-z]` | Rentang karakter | `[A-Za-z]` |
+| `[^abc]` | Selain a, b, c | `[^0-9]` |
+| `^` / `$` | Awal / akhir String | `^\d+$` |
+| `\b` | Batas kata (word boundary) | `\bkata\b` |
+| `\\.` | Karakter spesial yang di-escape | `\.` cocok titik asli |
+
+**3. Quantifier (jumlah kemunculan).**
+
+| Pola | Arti |
+|---|---|
+| `*` | 0 kali atau lebih |
+| `+` | 1 kali atau lebih |
+| `?` | 0 atau 1 kali (opsional) |
+| `{n}` | Tepat n kali |
+| `{n,}` | Minimal n kali |
+| `{n,m}` | Antara n sampai m kali |
+
+Secara default quantifier bersifat *greedy* (mengambil sepanjang mungkin). Tambahkan `?` (misal `.*?`) untuk *lazy* (sependek mungkin).
+
+**4. Group dan alternation.**
+
+- `( ... )` : *capture group*, bagian yang cocok bisa diambil.
+- `(?: ... )` : non-capturing group.
+- `a|b` : alternation (a atau b), misal `(jpg|png)`.
+
+**5. Method String dan Regex yang sering dipakai.**
+
+| Method | Fungsi | Contoh | Hasil |
+|---|---|---|---|
+| `s.matches(regex)` | Apakah **seluruh** String cocok | `"2024".matches("\\d+")` | `true` |
+| `r.findFirstIn(s)` | Kecocokan pertama, hasilnya `Option` | `"\\d+".r.findFirstIn("a12b34")` | `Some(12)` |
+| `r.findAllIn(s)` | Semua kecocokan (iterator) | `"\\d+".r.findAllIn("a12b34").toList` | `List(12, 34)` |
+| `s.replaceAll(regex, x)` | Ganti semua yang cocok | `"a1b2".replaceAll("\\d", "#")` | `a#b#` |
+| `s.replaceFirst(regex, x)` | Ganti kecocokan pertama saja | `"a1b2".replaceFirst("\\d", "#")` | `a#b2` |
+| `s.split(regex)` | Pecah String berdasarkan pola | `"a, b;c".split("[,;]\\s*")` | `Array(a, b, c)` |
+
+Perhatikan: `matches` menuntut **seluruh** String cocok, sedangkan `findFirstIn` / `findAllIn` mencari di **bagian mana pun**.
+
+**6. Pattern matching dengan regex.** Capture group bisa diekstrak lewat `match`. Objek `Regex` dipakai sebagai extractor, dan jumlah variabel harus sama dengan jumlah group.
+
+```scala
+val tanggal = """(\d{4})-(\d{2})-(\d{2})""".r
+
+"2026-12-04" match {
+  case tanggal(th, bln, tgl) => println(s"Tahun $th, bulan $bln, tanggal $tgl")
+  case _                     => println("Format salah")
+}
+```
+
+**7. Contoh pola penyelesaian.**
+
+```scala
+// Validasi: hanya angka
+"12345".matches("\\d+")                         // true
+
+// Ambil semua angka dari teks
+"\\d+".r.findAllIn("Harga 15000 dan 2500").toList.map(_.toInt)
+// List(15000, 2500)
+
+// Buang tanda baca, huruf kecil, lalu pecah jadi kata (latihan uniqueWords K12)
+val teks = "Halo, dunia! Halo Scala."
+val kata = teks.replaceAll("[^A-Za-z\\s]", "").toLowerCase.split("\\s+")
+// Array(halo, dunia, halo, scala)
+
+// wordFreq() dengan groupBy (gabungan regex + HOF)
+kata.groupBy(identity).map { case (k, v) => (k, v.length) }
+// Map(halo -> 2, dunia -> 1, scala -> 1)
+
+// Validasi email sederhana
+"abc@ipb.ac.id".matches("""[\w.]+@[\w.]+\.[a-z]{2,}""")   // true
+```
+
+### Ringkasan Regex
+
+Regex adalah pola untuk mencari dan memanipulasi teks. Di Scala, pola dibuat dengan `.r` (pakai raw string `"""..."""` supaya backslash tidak berlipat). Metacharacter (`\d`, `\w`, `\s`, `[]`, `^`, `$`) menentukan karakter apa yang cocok, quantifier (`*`, `+`, `?`, `{n,m}`) menentukan berapa kali, dan group `( )` memungkinkan pengambilan bagian teks lewat pattern matching. Method utama: `matches` (cocok seluruhnya), `findFirstIn` / `findAllIn` (cari), `replaceAll` (ganti), dan `split` (pecah). Regex sering digabung dengan HOF seperti `map`, `filter`, dan `groupBy`.
 
 ---
 
