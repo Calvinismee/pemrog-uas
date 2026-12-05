@@ -17,6 +17,8 @@ object case5 {
       "Functional Programming in Scala",
       "Scala is fun."
     )
+
+
     println(wordCount(kalimat))
   }
 }
